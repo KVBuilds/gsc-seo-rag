@@ -22,8 +22,9 @@ data/chroma/
 *.xls
 *.csv
 
-# Internal notes stay local
+# Internal docs stay local
 docs/WORKING_NOTES.md
+docs/PROJECT_OVERVIEW.md
 
 # OS / IDE
 .DS_Store

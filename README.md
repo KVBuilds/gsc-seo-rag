@@ -7,9 +7,7 @@ Gen Academy Week 2 — RAG over Google Search Console exports using **LangChain 
 
 ## Shareable overview
 
-Paste-ready write-up: [`docs/SUBMISSION_GOOGLE_DOC.md`](docs/SUBMISSION_GOOGLE_DOC.md)
-
-Also see [`docs/PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md).
+Instructor write-up: [`docs/SUBMISSION_GOOGLE_DOC.md`](docs/SUBMISSION_GOOGLE_DOC.md)
 
 ## Stack
 
@@ -76,7 +74,7 @@ src/gsc_seo_rag/
   prompts.py
   llm.py      # OpenRouter chat + embeddings
   config.py
-docs/         # overview + submission draft
+docs/         # instructor write-up
 data/         # local chroma + notes (exports gitignored)
 ```
 
