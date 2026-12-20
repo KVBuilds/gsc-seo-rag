@@ -2,6 +2,7 @@
 
 Gen Academy Week 2 — RAG over Google Search Console exports using **LangChain + LangGraph**, local **Chroma**, and **OpenRouter** credits.
 
+**Repo:** [KVBuilds/gsc-seo-rag](https://github.com/KVBuilds/gsc-seo-rag)  
 **Related Week 1:** [gsc-week1-dashboard](https://github.com/KVBuilds/gsc-week1-dashboard) (Streamlit charts). This repo turns the same data story into grounded Q&A.
 
 ## Shareable overview

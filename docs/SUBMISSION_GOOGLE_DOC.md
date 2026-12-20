@@ -142,7 +142,7 @@ Design principle: answer only from retrieved context; cite sources; refuse when 
 
 | Item | Link |
 |---|---|
-| GitHub repo (Week 2) | *add when created* |
+| GitHub repo (Week 2) | https://github.com/KVBuilds/gsc-seo-rag |
 | Video demo | *add Loom / recording* |
 | Week 1 dashboard (related) | https://github.com/KVBuilds/gsc-week1-dashboard |
 
@@ -157,7 +157,8 @@ Design principle: answer only from retrieved context; cite sources; refuse when 
 | Combined Streamlit (Dashboard + Ask) | **Done** |
 | Ingest Antares → Chroma + smoke tests | **Done** |
 | Eval set (10–15 Qs) + faithfulness notes | **Next** |
-| GitHub + demo video + form submit | Last |
+| GitHub repo | **Done** — https://github.com/KVBuilds/gsc-seo-rag |
+| Demo video + form submit | Last |
 
 **Credentials:** OpenRouter key in local `.env` (cohort credits). Models: `openai/gpt-4o-mini` + `openai/text-embedding-3-small`. Pinecone skipped. Nebius not used.
 

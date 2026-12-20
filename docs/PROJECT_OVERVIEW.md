@@ -190,6 +190,7 @@ Source: `src/gsc_seo_rag/prompts.py` + ranking logic in `src/gsc_seo_rag/graph.p
 | Scaffold + CLI + combined Streamlit | Done |
 | Ingest Antares → Chroma + smoke tests | Done |
 | Eval set (10–15 Qs) + faithfulness notes | **Next** |
-| GitHub repo + demo video + form submit | Last |
+| GitHub repo | Done — https://github.com/KVBuilds/gsc-seo-rag |
+| Demo video + form submit | Last |
 
 **Demo prep:** local working notes stay off GitHub.
