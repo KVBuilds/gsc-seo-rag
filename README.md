@@ -77,9 +77,3 @@ src/gsc_seo_rag/
 docs/         # instructor write-up
 data/         # local chroma + notes (exports gitignored)
 ```
-
-## Next steps
-
-1. Add 10–15 eval questions and faithfulness notes  
-2. Fill prompts / iterations in the submission Google Doc  
-3. Record ≤5 min demo and submit  
