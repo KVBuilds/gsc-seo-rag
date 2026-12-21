@@ -1,9 +1,11 @@
 # Data (local)
 
-Keep raw GSC exports here or point the CLI at an absolute path.
+Keep raw GSC exports here or pass the workbook path to the CLI.
 
 **Do not commit client exports** unless intentionally anonymized.
 
-Suggested demo file (Week 1 local copy):
+Example:
 
-`/Users/kvelasquez/Projects/gsc-week1-dashboard/data/antarestech.com-Performance-on-Search-2025-09-14.xlsx`
+```bash
+python -m gsc_seo_rag.cli ingest ./data/my-export.xlsx
+```

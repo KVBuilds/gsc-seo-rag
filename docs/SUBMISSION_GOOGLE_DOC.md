@@ -165,10 +165,12 @@ Design principle: answer only from retrieved context; cite sources; refuse when 
 ### How to run (local)
 
 ```bash
-cd /Users/kvelasquez/Projects/gsc-seo-rag
+cd gsc-seo-rag
 source .venv/bin/activate
 streamlit run app.py
 # → http://localhost:8501
 ```
 
-CLI still available: `python -m gsc_seo_rag.cli ingest` / `ask "…"`.
+Then upload a GSC Performance on Search `.xlsx` in the sidebar.
+
+CLI still available: `python -m gsc_seo_rag.cli ingest ./data/my-export.xlsx` / `ask "…"`.
