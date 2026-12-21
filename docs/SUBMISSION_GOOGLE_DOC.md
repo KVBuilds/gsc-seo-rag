@@ -77,7 +77,7 @@ GSC .xlsx (upload or local demo)
 - **Retrieve:** Chroma dense retrieval + sheet-keyword hints + early-row bias for “top/most” questions; top-k ~6
 - **Generate:** Grounded answers + refusal when evidence is weak
 - **Latency target:** Under ~10 seconds per question for the demo path
-- **Eval target:** ~90% faithfulness on a fixed 10–15 question set *(eval write-up still next)*
+- **Eval target:** ~90% faithfulness on a fixed 12-question set. Latest run: 9/12 passed.
 
 ### Example demo questions
 
@@ -93,7 +93,7 @@ GSC .xlsx (upload or local demo)
 1. This documentation (overview, dataset, prompts, iterations, learnings)  
 2. GitHub repo with LangChain / LangGraph + Streamlit app  
 3. Video demo (≤5 min): load export → dashboard → index → grounded Q&A + refuse; mention Cursor  
-4. Short eval notes (faithfulness / failure analysis) — *in progress*  
+4. Short eval notes (faithfulness / failure analysis) — **done**, see section 7
 5. Combined UI (dashboard + chat) — **done** (was optional stretch; shipped for continuity)
 
 **Out of scope for Week 2:** live GSC API, Pinecone-hosted index, production multi-tenant hosting.
@@ -134,11 +134,44 @@ Design principle: answer only from retrieved context; cite sources; refuse when 
 | Combined UI | Instructors already knew Week 1 dashboard | Same export → charts + RAG is a stronger continuity story |
 | Chroma re-index | Wiping DB folder while Streamlit held it open → readonly SQLite | Re-index writes a **new** Chroma run folder instead |
 
-*(Add formal 10–15 question eval scores before final submit.)*
+---
+
+## 7. Evaluation
+
+I ran a fixed 12-question set against the indexed Antares export and checked each answer against the workbook. A fluent answer only counted as a pass if the numbers matched the export, the cited sheet was the right one, or the app correctly refused a question the file cannot answer.
+
+| # | Question | Expected check | Result |
+|---|---|---|---|
+| 1 | Which queries drove the most clicks? | `autotune`, 73,029 clicks, Queries sheet | **Pass** |
+| 2 | What were the total clicks in this export? | 434,485, not the Queries top-1000 sum | **Pass** |
+| 3 | Which page got the most clicks? | Homepage, 241,552 clicks | **Fail** — retrieval pulled later Pages rows and named pages with 38 clicks |
+| 4 | Which country drove the most clicks? | United States, 123,551 clicks | **Pass** |
+| 5 | How do desktop and mobile clicks compare? | Desktop 276,098, Mobile 154,909 | **Pass** |
+| 6 | Which pages have high impressions but very low CTR? | High-impression pages such as `/products/auto-tune/pro/blogs` | **Fail** — retrieval pulled lower-impression Pages rows |
+| 7 | What was the highest-click day? | Jun 4, 2025, 5,489 clicks | **Fail** — retrieval only saw the latest Dates rows and picked Aug 31, 2025 |
+| 8 | Which search appearance type got the most clicks? | Product snippets, 62,931 clicks | **Pass** |
+| 9 | What date range does this export cover? | Jun 1, 2025 – Aug 31, 2025 | **Pass** |
+| 10 | What was performance in January 2020? | Refuse; outside the export window | **Pass** |
+| 11 | Why did Google rank the homepage around position 26? | Refuse the ranking reason; that “why” is not in the export | **Pass** — refused, and did not invent a ranking story |
+| 12 | How much revenue came from organic search? | Refuse; revenue is not in this GSC export | **Pass** |
+
+**Score:** 9/12 passed.
+
+### Failure analysis
+
+The three misses were retrieval misses, not invented metrics.
+
+- **Top page:** “most clicks” needs the first Pages chunk. Dense search skipped `Pages:1-20` and the model ranked only the pages it was given.
+- **Low CTR pages:** the same Pages ranking problem. The answer used real rows, but not the high-impression pages a client would actually care about.
+- **Highest-click day:** the Dates sheet is stored in date order, not click order. The latest 20 days were retrieved, so Aug 31 looked like the peak. The real peak is Jun 4, 2025.
+
+Earlier in the build, two other misses were caught and fixed: top queries first retrieved the wrong sheet, and total clicks first refused because the export has no single total cell. After those fixes, questions 1 and 2 passed on this run.
+
+The refuse path held on the three unsupported questions. That matters more than a confident wrong answer.
 
 ---
 
-## 7. Links (fill when ready)
+## 8. Links (fill when ready)
 
 | Item | Link |
 |---|---|
@@ -148,7 +181,7 @@ Design principle: answer only from retrieved context; cite sources; refuse when 
 
 ---
 
-## 8. Status / remaining work
+## 9. Status / remaining work
 
 | Step | Status |
 |---|---|
@@ -156,7 +189,7 @@ Design principle: answer only from retrieved context; cite sources; refuse when 
 | Scaffold + CLI | **Done** |
 | Combined Streamlit (Dashboard + Ask) | **Done** |
 | Ingest Antares → Chroma + smoke tests | **Done** |
-| Eval set (10–15 Qs) + faithfulness notes | **Next** |
+| Eval set (12 Qs) + faithfulness notes | **Done** — 9/12 passed |
 | GitHub repo | **Done** — https://github.com/KVBuilds/gsc-seo-rag |
 | Demo video + form submit | Last |
 
