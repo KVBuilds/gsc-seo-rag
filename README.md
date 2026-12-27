@@ -7,7 +7,11 @@ Gen Academy Week 2 — RAG over Google Search Console exports using **LangChain 
 
 ## Shareable overview
 
-Instructor write-up: [`docs/SUBMISSION_GOOGLE_DOC.md`](docs/SUBMISSION_GOOGLE_DOC.md)
+| Item | Link |
+|---|---|
+| Instructor write-up | [`docs/SUBMISSION_GOOGLE_DOC.md`](docs/SUBMISSION_GOOGLE_DOC.md) |
+| Google Doc | [Week 2 - Project Documentation](https://docs.google.com/document/d/16UtO0RAlzfni9jh-0G7_CIvRtkumTq14PW3C8Exb0zo/edit) |
+| Video demo | [Week 2 - Project Demo.mp4](https://drive.google.com/file/d/1pCjKu5Oe3xt1m5ycJvF36fx2GoAbnR5-/view?usp=sharing) |
 
 ## Stack
 

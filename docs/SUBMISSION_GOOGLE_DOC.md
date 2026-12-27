@@ -176,7 +176,8 @@ The refuse path held on the three unsupported questions. That matters more than 
 | Item | Link |
 |---|---|
 | GitHub repo (Week 2) | https://github.com/KVBuilds/gsc-seo-rag |
-| Video demo | *add Loom / recording* |
+| Google Doc | https://docs.google.com/document/d/16UtO0RAlzfni9jh-0G7_CIvRtkumTq14PW3C8Exb0zo/edit |
+| Video demo | https://drive.google.com/file/d/1pCjKu5Oe3xt1m5ycJvF36fx2GoAbnR5-/view?usp=sharing |
 | Week 1 dashboard (related) | https://github.com/KVBuilds/gsc-week1-dashboard |
 
 ---
@@ -191,7 +192,7 @@ The refuse path held on the three unsupported questions. That matters more than 
 | Ingest Antares → Chroma + smoke tests | **Done** |
 | Eval set (12 Qs) + faithfulness notes | **Done** — 9/12 passed |
 | GitHub repo | **Done** — https://github.com/KVBuilds/gsc-seo-rag |
-| Demo video + form submit | Last |
+| Demo video + form submit | **Done** |
 
 **Credentials:** OpenRouter key in local `.env` (cohort credits). Models: `openai/gpt-4o-mini` + `openai/text-embedding-3-small`. Pinecone skipped. Nebius not used.
 
